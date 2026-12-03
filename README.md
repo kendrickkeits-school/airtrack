@@ -35,7 +35,7 @@ Dates use the format YYYY-MM-DD, for example 2026-12-01.
 | Yellow | 10 hours or less | 30 days or less |
 | Red | Due or overdue | Due or overdue |
 
-The row shows the worse of the two colors. The annual is due on the last day of the 12th calendar month after the last one. A late 100-hour inspection sets the next due point 100 hours after the old due point, so the extra time counts against the next interval (14 CFR 91.409).
+The row shows the worse of the two colors. The annual is due on the last day of the 12th calendar month after the last one. If a 100-hour inspection is done up to 10 hours late, the next one is still due 100 hours after the old due point, so the extra time counts against the next interval (14 CFR 91.409). Any other inspection resets the count from the hours when it was done.
 
 ## Running the Tests
 

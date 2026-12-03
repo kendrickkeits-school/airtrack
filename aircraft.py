@@ -34,12 +34,14 @@ class Aircraft:
     def record_100hr(self, done_at: float) -> None:
         """Save a finished 100-hour inspection.
 
-        If the inspection was done late, the next one is still due 100 hours
-        after the old due point, so the extra time counts against the next
-        interval (14 CFR 91.409).
+        The FAA lets the 100-hour limit run over by up to 10 hours to fly
+        the aircraft to where the inspection can be done. That extra time
+        counts against the next interval, so the next one is still due 100
+        hours after the old due point (14 CFR 91.409). Any other inspection
+        resets the count from the hours when it was done.
         """
         due = self.next_100hr_due()
-        if done_at > due:
+        if due < done_at <= due + 10:
             self.last_100hr_hours = due
         else:
             self.last_100hr_hours = round(done_at, 1)
